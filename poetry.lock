@@ -531,6 +531,46 @@ files = [
 ]
 
 [[package]]
+name = "boto3"
+version = "1.44.19"
+description = "The AWS SDK for Python (Boto3)"
+optional = false
+python-versions = ">=3.10"
+groups = ["bio"]
+files = [
+    {file = "boto3-1.44.19-py3-none-any.whl", hash = "sha256:44a0df026f03730a3b075c0aa21262d2d8361d1457d6d9c86a038548f7e4b537"},
+    {file = "boto3-1.44.19.tar.gz", hash = "sha256:34e1d0fd923c25435c95131e9c2da4bef1c937d2fe2655d59f200601ab53f3fd"},
+]
+
+[package.dependencies]
+botocore = ">=1.44.19,<1.45.0"
+jmespath = ">=0.7.1,<2.0.0"
+s3transfer = ">=0.19.0,<0.20.0"
+
+[package.extras]
+crt = ["botocore[crt] (>=1.21.0,<2.0a0)"]
+
+[[package]]
+name = "botocore"
+version = "1.44.19"
+description = "Low-level, data-driven core of boto 3."
+optional = false
+python-versions = ">=3.10"
+groups = ["bio"]
+files = [
+    {file = "botocore-1.44.19-py3-none-any.whl", hash = "sha256:9988f00452e58376f2836b27af8572747f14ac00a873b3f4132efeac9c0a12a0"},
+    {file = "botocore-1.44.19.tar.gz", hash = "sha256:52d58a57c30c460fd167c6548327636cb1c9f03e99a0a9194827589d5e843a57"},
+]
+
+[package.dependencies]
+jmespath = ">=0.7.1,<2.0.0"
+python-dateutil = ">=2.1,<3.0.0"
+urllib3 = ">=1.25.4,!=2.2.0,<3"
+
+[package.extras]
+crt = ["awscrt (==0.38.0)"]
+
+[[package]]
 name = "certifi"
 version = "2026.10.23"
 description = "Python package for providing Mozilla's CA Bundle."
@@ -792,12 +832,12 @@ version = "0.4.6"
 description = "Cross-platform colored terminal text."
 optional = false
 python-versions = "!=3.0.*,!=3.1.*,!=3.2.*,!=3.3.*,!=3.4.*,!=3.5.*,!=3.6.*,>=2.7"
-groups = ["main", "dev", "explain", "nlp"]
+groups = ["main", "bio", "dev", "explain", "nlp"]
 files = [
     {file = "colorama-0.4.6-py2.py3-none-any.whl", hash = "sha256:4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6"},
     {file = "colorama-0.4.6.tar.gz", hash = "sha256:08695f5cb7ed6e0531a20572697297273c47b8cae5a63ffc6d6ed5c201be6e44"},
 ]
-markers = {main = "sys_platform == \"win32\"", dev = "platform_system == \"Windows\" or sys_platform == \"win32\"", explain = "platform_system == \"Windows\"", nlp = "platform_system == \"Windows\""}
+markers = {main = "sys_platform == \"win32\"", bio = "platform_system == \"Windows\"", dev = "platform_system == \"Windows\" or sys_platform == \"win32\"", explain = "platform_system == \"Windows\"", nlp = "platform_system == \"Windows\""}
 
 [[package]]
 name = "colorlover"
@@ -1084,6 +1124,18 @@ files = [
 [package.extras]
 graph = ["objgraph (>=1.7.2)"]
 profile = ["gprof2dot (>=2022.7.29)"]
+
+[[package]]
+name = "et-xmlfile"
+version = "2.0.0"
+description = "An implementation of lxml.xmlfile for the standard library"
+optional = false
+python-versions = ">=3.8"
+groups = ["bio"]
+files = [
+    {file = "et_xmlfile-2.0.0-py3-none-any.whl", hash = "sha256:7a91720bc756843502c3b7504c77b8fe44217c85c537d85037f0f536151b2caa"},
+    {file = "et_xmlfile-2.0.0.tar.gz", hash = "sha256:dab3f4764309081ce75662649be815c4c9081e88f0837825f90fd28317d4da54"},
+]
 
 [[package]]
 name = "executing"
@@ -2147,6 +2199,18 @@ MarkupSafe = ">=2.0"
 
 [package.extras]
 i18n = ["Babel (>=2.7)"]
+
+[[package]]
+name = "jmespath"
+version = "1.1.0"
+description = "JSON Matching Expressions"
+optional = false
+python-versions = ">=3.9"
+groups = ["bio"]
+files = [
+    {file = "jmespath-1.1.0-py3-none-any.whl", hash = "sha256:a5663118de4908c91729bea0acadca56526eb2698e83de10cd116ae0f4e97c64"},
+    {file = "jmespath-1.1.0.tar.gz", hash = "sha256:472c87d80f36026ae83c6ddd0f1d05d4e510134ed462851fd5f754c8c3cbb88d"},
+]
 
 [[package]]
 name = "joblib"
@@ -3558,6 +3622,21 @@ files = [
 ]
 
 [[package]]
+name = "openpyxl"
+version = "3.1.5"
+description = "A Python library to read/write Excel 2010 xlsx/xlsm files"
+optional = false
+python-versions = ">=3.8"
+groups = ["bio"]
+files = [
+    {file = "openpyxl-3.1.5-py2.py3-none-any.whl", hash = "sha256:5282c12b107bffeef825f4617dc029afaf41d0ea60823bbb665ef3079dc79de2"},
+    {file = "openpyxl-3.1.5.tar.gz", hash = "sha256:cf0e3cf56142039133628b5acffe8ef0c12bc902d2aadd3e0fe5878dc08d1050"},
+]
+
+[package.dependencies]
+et-xmlfile = "*"
+
+[[package]]
 name = "opt-einsum"
 version = "3.4.0"
 description = "Path optimization of einsum functions."
@@ -3926,6 +4005,32 @@ scipy = ">=1.5.2"
 
 [package.extras]
 test = ["pytest (>=4.0.2)", "pytest-pylint (>=0.13.0)"]
+
+[[package]]
+name = "physionet"
+version = "0.11.0"
+description = "A collection of tools for working with the PhysioNet repository."
+optional = false
+python-versions = ">=3.10"
+groups = ["bio"]
+files = [
+    {file = "physionet-0.11.0-py3-none-any.whl", hash = "sha256:2062b0b8384ac1aed4e5cdecb79271cd1957063f153381403dab2ac64157ca5c"},
+    {file = "physionet-0.11.0.tar.gz", hash = "sha256:3ca0e2d2e73d241873b174377fb841738cc5ee164fc68ddec5bb539190a11358"},
+]
+
+[package.dependencies]
+boto3 = ">=1.26.0"
+fsspec = ">=2025.7.0"
+numpy = "*"
+openpyxl = "*"
+pandas = "*"
+requests = "*"
+tqdm = ">=4.66.0"
+urllib3 = ">=1.26.0"
+
+[package.extras]
+build = ["build (>=0.10.0)", "twine (>=4.0.0)"]
+dev = ["pytest (>=7.0.0)", "requests-mock (>=1.9.0)"]
 
 [[package]]
 name = "pillow"
@@ -5340,6 +5445,24 @@ files = [
 ]
 
 [[package]]
+name = "s3transfer"
+version = "0.19.3"
+description = "An Amazon S3 Transfer Manager"
+optional = false
+python-versions = ">=3.10"
+groups = ["bio"]
+files = [
+    {file = "s3transfer-0.19.3-py3-none-any.whl", hash = "sha256:24eb7535804306355e31c952a90022bf5b2f9d760f9a11062c7493a217c08553"},
+    {file = "s3transfer-0.19.3.tar.gz", hash = "sha256:8326acc3d056d7f7b8a37110c7d2aea41f67e83f6ae79cd3b5fbcca34c726406"},
+]
+
+[package.dependencies]
+botocore = ">=1.37.4,<2.0a0"
+
+[package.extras]
+crt = ["botocore[crt] (>=1.37.4,<2.0a0)"]
+
+[[package]]
 name = "safetensors"
 version = "0.8.0"
 description = ""
@@ -6232,7 +6355,7 @@ version = "4.70.0"
 description = "Fast, Extensible Progress Meter"
 optional = false
 python-versions = ">=3.8"
-groups = ["explain", "nlp"]
+groups = ["bio", "explain", "nlp"]
 files = [
     {file = "tqdm-4.70.0-py3-none-any.whl", hash = "sha256:7f585706bfddbdebf89daac705b2dfcc16890130727d3197ca62c732b4310953"},
     {file = "tqdm-4.70.0.tar.gz", hash = "sha256:55b0b0dbd97462d06ebee91e4dac24ed4d4702be82b24f07e6c1d27e08cea220"},
@@ -6534,28 +6657,26 @@ watchdog = ["watchdog (>=2.3)"]
 
 [[package]]
 name = "wfdb"
-version = "4.3.1"
-description = "The WFDB Python package: tools for reading, writing, and processing physiologic signals and annotations."
+version = "5.6.0"
+description = "Read, write, plot, and process physiologic waveforms and annotations."
 optional = false
-python-versions = ">=3.9"
+python-versions = ">=3.11"
 groups = ["bio"]
 files = [
-    {file = "wfdb-4.3.1-py3-none-any.whl", hash = "sha256:aa1801cf835797b9051ab7955fb900ce6c5f1e1b6cd9cc9979e6c7304e157063"},
-    {file = "wfdb-4.3.1.tar.gz", hash = "sha256:d33e9b4674da6cf87bcfcdac640eea4fbe4f95e82a8b209bb6db05c345cd68df"},
+    {file = "wfdb-5.6.0-py3-none-any.whl", hash = "sha256:cb8faa50db6ace1a93ca601aafc8aa3d4fff51d88c7977c3d7b4da16eb198014"},
+    {file = "wfdb-5.6.0.tar.gz", hash = "sha256:d35aa625b88601b0af25d958fab88a08461540dc66e0c54417e305a969f799fd"},
 ]
 
 [package.dependencies]
 aiohttp = ">=3.10.11"
-fsspec = ">=2023.10.0"
-matplotlib = ">=3.2.2"
+fsspec = ">=2025.7.0"
+matplotlib = ">=3.8.0"
 numpy = ">=1.26.4"
 pandas = ">=2.2.3"
-requests = ">=2.8.1"
+physionet = ">=0.7.2"
+requests = ">=2.31.0"
 scipy = ">=1.13.0"
-soundfile = ">=0.10.0"
-
-[package.extras]
-dev = ["black (>=22.3.0)", "pylint (>=2.13.7)", "pytest (>=7.1.1)", "pytest-xdist (>=2.5.0)", "sphinx (>=7.0.0)"]
+soundfile = ">=0.13.1"
 
 [[package]]
 name = "wheel"
@@ -6960,4 +7081,4 @@ scipy = ">=1.0.0"
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.13,<4.0"
-content-hash = "36bd2942b4d474549e7b2ffa095e71012bf673705651738872ea584c4d2c7038"
+content-hash = "b111ee8ed639c480b4323b92b99b617868c4624326236417693be937bf9a90c8"
